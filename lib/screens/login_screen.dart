@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'register_screen.dart';
 import '../theme/app_theme.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -64,7 +65,14 @@ class LoginScreen extends StatelessWidget {
               width: double.infinity,
               height: 50,
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const RegisterScreen(),
+                    ),
+                  );
+                },
                 child: const Text('دخول'),
               ),
             ),
