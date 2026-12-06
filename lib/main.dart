@@ -12,6 +12,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(theme: AppTheme.light, home: const LoginScreen());
+    return MaterialApp(theme: AppTheme.techNavy, home: const LoginScreen());
   }
 }
