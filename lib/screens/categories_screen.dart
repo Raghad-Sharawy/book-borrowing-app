@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'books_screen.dart';
 import '../theme/app_theme.dart';
 
 class BookCategory {
@@ -44,7 +45,12 @@ class CategoriesScreen extends StatelessWidget {
           return GestureDetector(
             onTap: () {
               // Later: open the books list of this category
-              print('Tapped: ${category.name}');
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => BooksScreen(category: category.name),
+                ),
+              );
             },
             child: Container(
               decoration: BoxDecoration(
