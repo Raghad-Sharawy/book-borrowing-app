@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'categories_screen.dart';
 import '../theme/app_theme.dart';
 import 'register_screen.dart';
 
@@ -25,7 +26,10 @@ class _LoginScreenState extends State<LoginScreen> {
   void _login() {
     if (_formKey.currentState!.validate()) {
       // لاحقاً: إرسال طلب تسجيل الدخول إلى الـ API
-      debugPrint('Phone: ${_phoneController.text}');
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const CategoriesScreen()),
+      );
     }
   }
 
