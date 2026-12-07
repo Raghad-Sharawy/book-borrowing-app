@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../data/mock_borrows.dart';
 import '../models/borrow_record.dart';
+import '../repositories/borrow_repository.dart';
 import '../theme/app_theme.dart';
 
 class ReportScreen extends StatefulWidget {
@@ -13,7 +13,22 @@ class ReportScreen extends StatefulWidget {
 
 class _ReportScreenState extends State<ReportScreen> {
   static const List<int> _periods = [7, 30, 90];
+
+  final _repository = BorrowRepository();
+  late Future<List<BorrowRecord>> _borrowsFuture;
   int _days = 30;
+
+  @override
+  void initState() {
+    super.initState();
+    _borrowsFuture = _repository.getMyBorrows();
+  }
+
+  void _reload() {
+    setState(() {
+      _borrowsFuture = _repository.getMyBorrows();
+    });
+  }
 
   String _formatDate(DateTime date) {
     return '${date.day}/${date.month}/${date.year}';
@@ -55,15 +70,6 @@ class _ReportScreenState extends State<ReportScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final DateTime since = DateTime.now().subtract(Duration(days: _days));
-    final List<BorrowRecord> records = mockBorrows
-        .where((record) => record.borrowDate.isAfter(since))
-        .toList();
-    final int ordersCount = records
-        .map((record) => record.orderId)
-        .toSet()
-        .length;
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('My Report'),
@@ -71,46 +77,83 @@ class _ReportScreenState extends State<ReportScreen> {
         elevation: 0,
         foregroundColor: AppColors.secondary,
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Wrap(
-            spacing: 8,
+      body: FutureBuilder<List<BorrowRecord>>(
+        future: _borrowsFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          if (snapshot.hasError) {
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text('Something went wrong'),
+                  const SizedBox(height: 16),
+                  ElevatedButton(
+                    onPressed: _reload,
+                    child: const Text('Retry'),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          final DateTime since = DateTime.now().subtract(Duration(days: _days));
+          final List<BorrowRecord> records = (snapshot.data ?? [])
+              .where((record) => record.borrowDate.isAfter(since))
+              .toList();
+          final int ordersCount = records
+              .map((record) => record.orderId)
+              .toSet()
+              .length;
+
+          return ListView(
+            padding: const EdgeInsets.all(16),
             children: [
-              for (final period in _periods)
-                ChoiceChip(
-                  label: Text('Last $period days'),
-                  selected: _days == period,
-                  onSelected: (_) {
-                    setState(() {
-                      _days = period;
-                    });
-                  },
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final period in _periods)
+                    ChoiceChip(
+                      label: Text('Last $period days'),
+                      selected: _days == period,
+                      onSelected: (_) {
+                        setState(() {
+                          _days = period;
+                        });
+                      },
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  _statCard('Books borrowed', records.length, Icons.menu_book),
+                  const SizedBox(width: 16),
+                  _statCard('Orders', ordersCount, Icons.receipt_long),
+                ],
+              ),
+              const SizedBox(height: 24),
+              const Text(
+                'Details',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              if (records.isEmpty)
+                const Text('No borrowed books in this period'),
+              for (final record in records)
+                ListTile(
+                  leading: const Icon(Icons.book, color: AppColors.primary),
+                  title: Text(record.bookTitle),
+                  subtitle: Text(
+                    'Borrowed on ${_formatDate(record.borrowDate)}',
+                  ),
                 ),
             ],
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              _statCard('Books borrowed', records.length, Icons.menu_book),
-              const SizedBox(width: 16),
-              _statCard('Orders', ordersCount, Icons.receipt_long),
-            ],
-          ),
-          const SizedBox(height: 24),
-          const Text(
-            'Details',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 8),
-          if (records.isEmpty) const Text('No borrowed books in this period'),
-          for (final record in records)
-            ListTile(
-              leading: const Icon(Icons.book, color: AppColors.primary),
-              title: Text(record.bookTitle),
-              subtitle: Text('Borrowed on ${_formatDate(record.borrowDate)}'),
-            ),
-        ],
+          );
+        },
       ),
     );
   }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../models/user_role.dart';
-import '../services/session_service.dart';
+import '../repositories/auth_repository.dart';
 import '../theme/app_theme.dart';
 import 'home_screen.dart';
 
@@ -17,6 +16,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _authRepository = AuthRepository();
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -27,17 +28,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Future<void> _register() async {
-    if (_formKey.currentState!.validate()) {
-      // Later: send the register request to the backend here
-      await SessionService.saveToken('fake_token');
-      await SessionService.saveRole(UserRole.borrower);
+    if (!_formKey.currentState!.validate()) return;
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      final role = await _authRepository.register(
+        name: _nameController.text,
+        phone: _phoneController.text,
+        password: _passwordController.text,
+      );
       if (!mounted) return;
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(
-          builder: (context) => const HomeScreen(role: UserRole.borrower),
-        ),
+        MaterialPageRoute(builder: (context) => HomeScreen(role: role)),
         (route) => false,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _isLoading = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Registration failed, please try again')),
       );
     }
   }
@@ -119,8 +134,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                  onPressed: _register,
-                  child: const Text('Create account'),
+                  onPressed: _isLoading ? null : _register,
+                  child: _isLoading
+                      ? const SizedBox(
+                          height: 22,
+                          width: 22,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Text('Create account'),
                 ),
               ),
             ],

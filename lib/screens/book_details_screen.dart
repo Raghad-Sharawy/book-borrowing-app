@@ -101,8 +101,12 @@ class BookDetailsScreen extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: available
                     ? () {
-                        // Later: add this book to the borrow request
-                        print('Request to borrow: ${book.title}');
+                        // Later: open the borrow request screen
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Borrow request is coming soon'),
+                          ),
+                        );
                       }
                     : null,
                 child: Text(available ? 'Request to borrow' : 'Not available'),

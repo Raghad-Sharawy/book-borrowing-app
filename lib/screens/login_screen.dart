@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../models/user_role.dart';
-import '../services/session_service.dart';
+import '../repositories/auth_repository.dart';
 import '../theme/app_theme.dart';
 import 'home_screen.dart';
 import 'register_screen.dart';
@@ -17,6 +16,8 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _authRepository = AuthRepository();
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -26,19 +27,29 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _login() async {
-    if (_formKey.currentState!.validate()) {
-      // Temporary rule until the backend returns the role:
-      // this number is the owner, any other number is a borrower
-      final role = _phoneController.text == '0900000000'
-          ? UserRole.owner
-          : UserRole.borrower;
+    if (!_formKey.currentState!.validate()) return;
 
-      await SessionService.saveToken('fake_token');
-      await SessionService.saveRole(role);
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      final role = await _authRepository.login(
+        phone: _phoneController.text,
+        password: _passwordController.text,
+      );
       if (!mounted) return;
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => HomeScreen(role: role)),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _isLoading = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Login failed, please try again')),
       );
     }
   }
@@ -131,8 +142,17 @@ class _LoginScreenState extends State<LoginScreen> {
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                  onPressed: _login,
-                  child: const Text('Login'),
+                  onPressed: _isLoading ? null : _login,
+                  child: _isLoading
+                      ? const SizedBox(
+                          height: 22,
+                          width: 22,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Text('Login'),
                 ),
               ),
               const SizedBox(height: 16),
