@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../models/user_role.dart';
+import '../services/session_service.dart';
 import '../theme/app_theme.dart';
+import 'home_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -23,11 +26,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
-  void _register() {
+  Future<void> _register() async {
     if (_formKey.currentState!.validate()) {
       // Later: send the register request to the backend here
-      print('Name: ${_nameController.text}');
-      print('Phone: ${_phoneController.text}');
+      await SessionService.saveToken('fake_token');
+      await SessionService.saveRole(UserRole.borrower);
+      if (!mounted) return;
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const HomeScreen(role: UserRole.borrower),
+        ),
+        (route) => false,
+      );
     }
   }
 

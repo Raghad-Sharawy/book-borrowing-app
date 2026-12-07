@@ -1,17 +1,28 @@
 import 'package:flutter/material.dart';
 
-import 'theme/app_theme.dart';
+import 'models/user_role.dart';
+import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
+import 'services/session_service.dart';
+import 'theme/app_theme.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final token = await SessionService.getToken();
+  final role = await SessionService.getRole();
+  runApp(MyApp(role: token != null ? role : null));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final UserRole? role;
+
+  const MyApp({super.key, required this.role});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(theme: AppTheme.techNavy, home: const LoginScreen());
+    return MaterialApp(
+      theme: AppTheme.light,
+      home: role == null ? const LoginScreen() : HomeScreen(role: role!),
+    );
   }
 }

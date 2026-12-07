@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'books_screen.dart';
+import '../services/session_service.dart';
 import '../theme/app_theme.dart';
+import 'books_screen.dart';
+import 'login_screen.dart';
+import 'notifications_screen.dart';
+import 'report_screen.dart';
 
 class BookCategory {
   final String name;
@@ -11,7 +15,9 @@ class BookCategory {
 }
 
 class CategoriesScreen extends StatelessWidget {
-  const CategoriesScreen({super.key});
+  final bool showBorrowerActions;
+
+  const CategoriesScreen({super.key, this.showBorrowerActions = false});
 
   // Mock data: later this list will come from the backend
   static const List<BookCategory> _categories = [
@@ -31,6 +37,42 @@ class CategoriesScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppColors.secondary,
+        actions: [
+          if (showBorrowerActions) ...[
+            IconButton(
+              icon: const Icon(Icons.notifications),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const NotificationsScreen(),
+                  ),
+                );
+              },
+            ),
+            IconButton(
+              icon: const Icon(Icons.bar_chart),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const ReportScreen()),
+                );
+              },
+            ),
+          ],
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () async {
+              await SessionService.clearSession();
+              if (!context.mounted) return;
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (context) => const LoginScreen()),
+                (route) => false,
+              );
+            },
+          ),
+        ],
       ),
       body: GridView.builder(
         padding: const EdgeInsets.all(16),
@@ -44,7 +86,6 @@ class CategoriesScreen extends StatelessWidget {
           final category = _categories[index];
           return GestureDetector(
             onTap: () {
-              // Later: open the books list of this category
               Navigator.push(
                 context,
                 MaterialPageRoute(
