@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../owner/owner_home_screen.dart';
 import '../models/user_role.dart';
 import '../widgets/placeholder_screen.dart';
 import 'categories_screen.dart';
@@ -48,6 +49,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // The owner has a dedicated home screen
+    if (widget.role == UserRole.owner) {
+      return const OwnerHomeScreen();
+    }
     return Scaffold(
       body: IndexedStack(index: _currentIndex, children: _pages),
       bottomNavigationBar: NavigationBar(
