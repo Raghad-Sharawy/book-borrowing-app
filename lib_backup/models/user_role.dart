@@ -1,3 +1,0 @@
-
-enum UserRole { borrower, owner }
-
