@@ -43,7 +43,7 @@ class _OwnerReportScreenState extends State<OwnerReportScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('طھظ‚ط§ط±ظٹط± ظˆط¥ط­طµط§ط¦ظٹط§طھ ط§ظ„ظ…ظƒطھط¨ط©'),
+        title: const Text('تقارير وإحصائيات المكتبة'),
         centerTitle: true,
       ),
       body: Padding(
@@ -52,7 +52,7 @@ class _OwnerReportScreenState extends State<OwnerReportScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Text(
-              'ط­ط¯ط¯ ط§ظ„ظپطھط±ط© ط§ظ„ط²ظ…ظ†ظٹط© ظ„ط¹ط±ط¶ ط§ظ„طھظ‚ط±ظٹط±:',
+              'حدد الفترة الزمنية لعرض التقرير:',
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
@@ -62,7 +62,7 @@ class _OwnerReportScreenState extends State<OwnerReportScreen> {
                   child: OutlinedButton.icon(
                     onPressed: () => _pickDate(context, true),
                     icon: const Icon(Icons.date_range),
-                    label: Text('ظ…ظ†: ${_formatDate(_fromDate)}'),
+                    label: Text('من: ${_formatDate(_fromDate)}'),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -70,29 +70,29 @@ class _OwnerReportScreenState extends State<OwnerReportScreen> {
                   child: OutlinedButton.icon(
                     onPressed: () => _pickDate(context, false),
                     icon: const Icon(Icons.date_range),
-                    label: Text('ط¥ظ„ظ‰: ${_formatDate(_toDate)}'),
+                    label: Text('إلى: ${_formatDate(_toDate)}'),
                   ),
                 ),
               ],
             ),
             const Divider(height: 30),
             _createReportCard(
-              title: 'ط¥ط¬ظ…ط§ظ„ظٹ ط¹ط¯ط¯ ط§ظ„ط·ظ„ط¨ظٹط§طھ',
-              value: '$_ordersTotal ط·ظ„ط¨ظٹط©',
+              title: 'إجمالي عدد الطلبيات',
+              value: '$_ordersTotal طلبية',
               icon: Icons.receipt_long,
               color: Colors.blue,
             ),
             const SizedBox(height: 14),
             _createReportCard(
-              title: 'ط¹ط¯ط¯ ط§ظ„ظƒطھط¨ ط§ظ„ظ…ط³طھط¹ط§ط±ط©',
-              value: '$_booksTotal ظƒطھط§ط¨',
+              title: 'عدد الكتب المستعارة',
+              value: '$_booksTotal كتاب',
               icon: Icons.menu_book,
               color: Colors.orange,
             ),
             const SizedBox(height: 14),
             _createReportCard(
-              title: 'ط¥ط¬ظ…ط§ظ„ظٹ ط§ظ„ط¥ظٹط±ط§ط¯ط§طھ (ط§ظ„ظ…ط¯ظپظˆط¹ط©)',
-              value: '$_earningsTotal ظ„.ط³',
+              title: 'إجمالي الإيرادات (المدفوعة)',
+              value: '$_earningsTotal ل.س',
               icon: Icons.monetization_on,
               color: Colors.green,
             ),

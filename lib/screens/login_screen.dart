@@ -98,7 +98,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Welcome 🌸',
+                    'Welcome ??',
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,

@@ -160,7 +160,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                           child: ListTile(
                             leading: const Icon(Icons.menu_book),
                             title: Text(book.title),
-                            subtitle: Text('${book.category} â€¢ ${book.author}'),
+                            subtitle: Text('${book.category} • ${book.author}'),
                             trailing: const Icon(Icons.chevron_right),
                             onTap: () => Navigator.push(
                               context,

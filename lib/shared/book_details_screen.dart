@@ -26,7 +26,7 @@ class BookDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('طھظپط§طµظٹظ„ ط§ظ„ظƒطھط§ط¨'),
+        title: const Text('تفاصيل الكتاب'),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -69,7 +69,7 @@ class BookDetailsScreen extends StatelessWidget {
                 const Icon(Icons.person_outline, size: 20, color: Colors.grey),
                 const SizedBox(width: 6),
                 Text(
-                  'ط§ظ„ظ…ط¤ظ„ظپ: $author',
+                  'المؤلف: $author',
                   style: const TextStyle(fontSize: 16, color: Colors.black87),
                 ),
               ],
@@ -80,21 +80,21 @@ class BookDetailsScreen extends StatelessWidget {
               children: [
                 _createDetailBox(
                   icon: Icons.attach_money,
-                  label: 'ط³ط¹ط± ط§ظ„ط§ط³طھط¹ط§ط±ط©',
-                  value: '$price ظ„.ط³',
+                  label: 'سعر الاستعارة',
+                  value: '$price ل.س',
                   color: Colors.green,
                 ),
                 _createDetailBox(
                   icon: Icons.inventory_2_outlined,
-                  label: 'ط§ظ„ظƒظ…ظٹط© ط§ظ„ظ…طھظˆظپط±ط©',
-                  value: stockCount > 0 ? '$stockCount ظ†ط³ط®' : 'ط؛ظٹط± ظ…طھظˆظپط±',
+                  label: 'الكمية المتوفرة',
+                  value: stockCount > 0 ? '$stockCount نسخ' : 'غير متوفر',
                   color: stockCount > 0 ? Colors.blue : Colors.red,
                 ),
               ],
             ),
             const Divider(height: 30),
             const Text(
-              'ظ†ط¨ط°ط© ط¹ظ† ط§ظ„ظƒطھط§ط¨:',
+              'نبذة عن الكتاب:',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
@@ -111,14 +111,14 @@ class BookDetailsScreen extends StatelessWidget {
                       ? () {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text('طھظ…طھ ط¥ط¶ط§ظپط© ط§ظ„ظƒطھط§ط¨ ط¥ظ„ظ‰ ط³ظ„ط© ط§ظ„ط§ط³طھط¹ط§ط±ط©'),
+                              content: Text('تمت إضافة الكتاب إلى سلة الاستعارة'),
                             ),
                           );
                         }
                       : null,
                   icon: const Icon(Icons.shopping_cart_checkout),
                   label: const Text(
-                    'ط·ظ„ط¨ ط§ط³طھط¹ط§ط±ط© ط§ظ„ظƒطھط§ط¨',
+                    'طلب استعارة الكتاب',
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   style: ElevatedButton.styleFrom(

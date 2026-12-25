@@ -15,14 +15,14 @@ class ManageOrdersScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('إدارة طلبات الاستعارة'),
+        title: const Text('����� ����� ���������'),
         centerTitle: true,
       ),
       body: ValueListenableBuilder<List<BorrowOrder>>(
         valueListenable: OrderRepository.instance.orders,
         builder: (context, orders, _) {
           if (orders.isEmpty) {
-            return const Center(child: Text('لا توجد طلبات استعارة حالياً'));
+            return const Center(child: Text('�� ���� ����� ������� ������'));
           }
 
           return ListView.builder(
@@ -32,7 +32,7 @@ class ManageOrdersScreen extends StatelessWidget {
               final order = orders[index];
               final booksSummary = order.items
                   .map((i) => '${i.book.title} (${_formatDate(i.returnDate)})')
-                  .join('، ');
+                  .join('� ');
 
               return Card(
                 margin: const EdgeInsets.only(bottom: 16.0),
@@ -49,7 +49,7 @@ class ManageOrdersScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'طلب رقم #${order.id}',
+                            '��� ��� #${order.id}',
                             style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
@@ -57,7 +57,7 @@ class ManageOrdersScreen extends StatelessWidget {
                           ),
                           Chip(
                             label: Text(
-                              order.isPaid ? 'مدفوع' : 'غير مدفوع',
+                              order.isPaid ? '�����' : '��� �����',
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
@@ -70,10 +70,10 @@ class ManageOrdersScreen extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 8),
-                      Text('الكتب ومواعيد الإرجاع: $booksSummary'),
-                      Text('الموقع: ${order.location}'),
+                      Text('����� ������� �������: $booksSummary'),
+                      Text('������: ${order.location}'),
                       Text(
-                        'معلومات الدفع: ${order.paymentInfo}',
+                        '������� �����: ${order.paymentInfo}',
                         style: const TextStyle(color: Colors.grey),
                       ),
                       const Divider(height: 24),
@@ -81,7 +81,7 @@ class ManageOrdersScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           const Text(
-                            'حالة الطلب:',
+                            '���� �����:',
                             style: TextStyle(fontWeight: FontWeight.bold),
                           ),
                           DropdownButton<OrderStatus>(
@@ -102,8 +102,8 @@ class ManageOrdersScreen extends StatelessWidget {
                                   SnackBar(
                                     content: Text(
                                       newStatus == OrderStatus.shipped
-                                          ? 'تم الإرسال وتحديث كميات الكتب تلقائياً'
-                                          : 'تم تحديث حالة الطلب إلى: ${newStatus.label}',
+                                          ? '�� ������� ������ ����� ����� ��������'
+                                          : '�� ����� ���� ����� ���: ${newStatus.label}',
                                     ),
                                     backgroundColor: Colors.blue,
                                   ),
@@ -117,7 +117,7 @@ class ManageOrdersScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           const Text(
-                            'تأكيد استلام الدفع:',
+                            '����� ������ �����:',
                             style: TextStyle(fontWeight: FontWeight.bold),
                           ),
                           Switch(

@@ -9,27 +9,27 @@ class AppLanguage {
     return Localizations.of<AppLanguage>(context, AppLanguage)!;
   }
 
-  // حفظ اللغة المختارة في ذاكرة الهاتف
+  // ��� ����� �������� �� ����� ������
   static Future<void> saveLanguage(String langCode) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('app_lang', langCode);
   }
 
-  // جلب اللغة المحفوظة عند فتح التطبيق
+  // ��� ����� �������� ��� ��� �������
   static Future<Locale> getSavedLanguage() async {
     final prefs = await SharedPreferences.getInstance();
-    String code = prefs.getString('app_lang') ?? 'ar'; // اللغة الافتراضية عربي
+    String code = prefs.getString('app_lang') ?? 'ar'; // ����� ���������� ����
     return Locale(code);
   }
 
-  // قاموس الكلمات (عربي / إنكليزي)
+  // ����� ������� (���� / �������)
   static const Map<String, Map<String, String>> _words = {
     'ar': {
-      'app_name': 'تطبيق استعارة الكتب',
-      'search_hint': 'ابحث باسم الكتاب أو التصنيف...',
-      'by_name': 'اسم الكتاب',
-      'by_category': 'التصنيف',
-      'no_books': 'لا توجد نتائج مطابقة',
+      'app_name': '����� ������� �����',
+      'search_hint': '���� ���� ������ �� �������...',
+      'by_name': '��� ������',
+      'by_category': '�������',
+      'no_books': '�� ���� ����� ������',
       'change_lang': 'English',
     },
     'en': {
@@ -38,7 +38,7 @@ class AppLanguage {
       'by_name': 'Book Name',
       'by_category': 'Category',
       'no_books': 'No matching results found',
-      'change_lang': 'العربية',
+      'change_lang': '�������',
     },
   };
 

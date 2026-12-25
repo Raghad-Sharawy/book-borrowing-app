@@ -75,7 +75,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           child: Column(
             children: [
               Text(
-                'Create a New Account 🌸',
+                'Create a New Account ??',
                 style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.bold,
