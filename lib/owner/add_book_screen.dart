@@ -37,7 +37,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('��� ����� ������ �����!'),
+          content: Text('تمت إضافة الكتاب بنجاح!'),
           backgroundColor: Colors.green,
         ),
       );
@@ -60,7 +60,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('����� ���� ����'), centerTitle: true),
+      appBar: AppBar(title: const Text('إضافة كتاب جديد'), centerTitle: true),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Form(
@@ -71,36 +71,36 @@ class _AddBookScreenState extends State<AddBookScreen> {
               TextFormField(
                 controller: _titleInput,
                 decoration: const InputDecoration(
-                  label: Text('��� ������'),
+                  label: Text('اسم الكتاب'),
                   border: OutlineInputBorder(),
                   prefixIcon: Icon(Icons.book),
                 ),
                 validator: (value) => (value == null || value.trim().isEmpty)
-                    ? '������ ����� ��� ������'
+                    ? 'الرجاء إدخال اسم الكتاب'
                     : null,
               ),
               const SizedBox(height: 14),
               TextFormField(
                 controller: _categoryInput,
                 decoration: const InputDecoration(
-                  label: Text('������� (Novels, Science, Programming, Art...)'),
+                  label: Text('التصنيف (Novels, Science, Programming, Art...)'),
                   border: OutlineInputBorder(),
                   prefixIcon: Icon(Icons.category),
                 ),
                 validator: (value) => (value == null || value.trim().isEmpty)
-                    ? '������ ����� ����� ������'
+                    ? 'الرجاء إدخال تصنيف الكتاب'
                     : null,
               ),
               const SizedBox(height: 14),
               TextFormField(
                 controller: _authorInput,
                 decoration: const InputDecoration(
-                  label: Text('��� ������'),
+                  label: Text('اسم المؤلف'),
                   border: OutlineInputBorder(),
                   prefixIcon: Icon(Icons.person),
                 ),
                 validator: (value) => (value == null || value.trim().isEmpty)
-                    ? '������ ����� ��� ������'
+                    ? 'الرجاء إدخال اسم المؤلف'
                     : null,
               ),
               const SizedBox(height: 14),
@@ -111,16 +111,17 @@ class _AddBookScreenState extends State<AddBookScreen> {
                       controller: _stockInput,
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
-                        label: Text('������ ��������'),
+                        label: Text('الكمية المتوفرة'),
                         border: OutlineInputBorder(),
                         prefixIcon: Icon(Icons.inventory),
                       ),
                       validator: (value) {
-                        if (value == null || value.isEmpty)
-                          return '���� ������';
+                        if (value == null || value.isEmpty) {
+                          return 'أدخل الكمية';
+                        }
                         if (int.tryParse(value) == null ||
                             int.parse(value) <= 0) {
-                          return '���� ����� ������';
+                          return 'أدخل رقماً صحيحاً';
                         }
                         return null;
                       },
@@ -134,15 +135,17 @@ class _AddBookScreenState extends State<AddBookScreen> {
                         decimal: true,
                       ),
                       decoration: const InputDecoration(
-                        label: Text('�����'),
+                        label: Text('السعر'),
                         border: OutlineInputBorder(),
                         prefixIcon: Icon(Icons.attach_money),
                       ),
                       validator: (value) {
-                        if (value == null || value.isEmpty) return '���� �����';
+                        if (value == null || value.isEmpty) {
+                          return 'أدخل السعر';
+                        }
                         if (double.tryParse(value) == null ||
                             double.parse(value) < 0) {
-                          return '��� ��� ����';
+                          return 'سعر غير صالح';
                         }
                         return null;
                       },
@@ -155,12 +158,12 @@ class _AddBookScreenState extends State<AddBookScreen> {
                 controller: _summaryInput,
                 maxLines: 3,
                 decoration: const InputDecoration(
-                  label: Text('��� �� ������'),
+                  label: Text('وصف عن الكتاب'),
                   border: OutlineInputBorder(),
                   alignLabelWithHint: true,
                 ),
                 validator: (value) => (value == null || value.trim().isEmpty)
-                    ? '������ ����� ��� ����� ������'
+                    ? 'الرجاء كتابة وصف مختصر للكتاب'
                     : null,
               ),
               const SizedBox(height: 24),
@@ -170,7 +173,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
                 child: const Text(
-                  '����� ������',
+                  'إضافة الكتاب',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),

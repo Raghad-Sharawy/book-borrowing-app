@@ -174,7 +174,7 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
                 ),
                 Expanded(
                   child: _displayedBooks.isEmpty
-                      ? const Center(child: Text('�� ���� ��� ������ �����'))
+                      ? const Center(child: Text('لا توجد كتب مطابقة للبحث'))
                       : ListView.builder(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
@@ -198,7 +198,7 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
                                   ),
                                 ),
                                 subtitle: Text(
-                                  '${book.category} � ������: ${book.quantity}',
+                                  '${book.category} • الكمية: ${book.quantity}',
                                 ),
                                 trailing: const Icon(
                                   Icons.arrow_forward_ios,
